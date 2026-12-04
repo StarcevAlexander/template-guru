@@ -123,3 +123,18 @@ fn user_functions_and_globals() {
     let out = engine.render(&nodes, &Value::String("hi".to_string()));
     assert_eq!(out, "HI! v1.0");
 }
+
+#[test]
+fn first_last_trim_and_escape_builtins() {
+    let context = Value::list([
+        Value::String("alpha".to_string()),
+        Value::String("beta".to_string()),
+    ]);
+    let out = render(
+        "{{first .}}/{{last .}}/{{trim . | escape}}",
+        &Value::String("  <b>  ".to_string()),
+    );
+    assert_eq!(out, "alpha/beta/&lt;b&gt;");
+    let from_list = render("{{first .}}{{last .}}", &context);
+    assert_eq!(from_list, "alphabeta");
+}

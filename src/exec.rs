@@ -79,6 +79,48 @@ impl Engine {
             }
             Value::String(out)
         });
+        functions.insert("first".to_string(), |args: &[Value]| {
+            args.first()
+                .and_then(|value| match value {
+                    Value::List(list) => list.first().cloned(),
+                    Value::String(text) => {
+                        text.chars().next().map(|c| Value::String(c.to_string()))
+                    }
+                    _ => None,
+                })
+                .unwrap_or(Value::Null)
+        });
+        functions.insert("last".to_string(), |args: &[Value]| {
+            args.first()
+                .and_then(|value| match value {
+                    Value::List(list) => list.last().cloned(),
+                    Value::String(text) => {
+                        text.chars().last().map(|c| Value::String(c.to_string()))
+                    }
+                    _ => None,
+                })
+                .unwrap_or(Value::Null)
+        });
+        functions.insert("trim".to_string(), |args: &[Value]| {
+            Value::String(
+                args.first()
+                    .map(|v| v.to_display().trim().to_string())
+                    .unwrap_or_default(),
+            )
+        });
+        functions.insert("escape".to_string(), |args: &[Value]| {
+            Value::String(
+                args.first()
+                    .map(|v| {
+                        v.to_display()
+                            .replace('&', "&amp;")
+                            .replace('<', "&lt;")
+                            .replace('>', "&gt;")
+                            .replace('"', "&quot;")
+                    })
+                    .unwrap_or_default(),
+            )
+        });
         functions.insert("join".to_string(), |args: &[Value]| {
             let separator = args.first().map(|v| v.to_display()).unwrap_or_default();
             let items = args.get(1).map(|value| match value {
