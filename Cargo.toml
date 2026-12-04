@@ -1,0 +1,13 @@
+[package]
+name = "template-guru"
+version = "0.1.0"
+edition = "2024"
+description = "Go text/template-style rendering for Rust - {{pipeline}} actions with the dot, field paths and variables, if/range/with/define/template blocks with else, pipelines with | chaining, builtin functions (upper, lower, len, printf, join) and user functions/globals. Zero dependencies."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/StarcevAlexander/template-guru"
+homepage = "https://github.com/StarcevAlexander/template-guru"
+readme = "README.md"
+keywords = ["template", "go-template", "rendering", "pipeline", "html"]
+categories = ["template-engine"]
+
+[dependencies]
