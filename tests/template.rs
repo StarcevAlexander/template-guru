@@ -130,11 +130,12 @@ fn first_last_trim_and_escape_builtins() {
         Value::String("alpha".to_string()),
         Value::String("beta".to_string()),
     ]);
-    let out = render(
-        "{{first .}}/{{last .}}/{{trim . | escape}}",
+    let from_list = render("{{first .}}/{{last .}}", &context);
+    assert_eq!(from_list, "alpha/beta");
+
+    let from_string = render(
+        "{{first .}}|{{last .}}|{{trim . | escape}}",
         &Value::String("  <b>  ".to_string()),
     );
-    assert_eq!(out, "alpha/beta/&lt;b&gt;");
-    let from_list = render("{{first .}}{{last .}}", &context);
-    assert_eq!(from_list, "alphabeta");
+    assert_eq!(from_string, " | |&lt;b&gt;");
 }
